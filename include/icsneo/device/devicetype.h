@@ -48,7 +48,7 @@ public:
 		RADGigastar = icsneoc2_devicetype_rad_gigastar,
 		RED2 = icsneoc2_devicetype_red2,
 		EtherBADGE = icsneoc2_devicetype_etherbadge,
-		RAD_A2B = icsneoc2_devicetype_rad_a2b,
+		DONT_REUSE4 = 0x00000017, // Previously RAD_A2B
 		RADEpsilon = icsneoc2_devicetype_rad_epsilon,
 		RADEpsilonXL = icsneoc2_devicetype_rad_epsilon_xl,
 		RADGalaxy2 = icsneoc2_devicetype_rad_galaxy2,
@@ -145,8 +145,6 @@ public:
 				return "neoVI RED 2";
 			case EtherBADGE:
 				return "EtherBADGE";
-			case RAD_A2B:
-				return "RAD-A2B";
 			case RADEpsilon:
 				return "RAD-Epsilon";
 			case RADEpsilonXL:
@@ -223,6 +221,7 @@ public:
 			case DONT_REUSE1:
 			case DONT_REUSE2:
 			case DONT_REUSE3:
+			case DONT_REUSE4:
 				// Intentionally don't use default so that the compiler throws a warning when something is added
 				return "Unknown neoVI";
 		}
@@ -267,7 +266,6 @@ private:
 #define ICSNEO_DEVICETYPE_RADGIGASTAR ((devicetype_t)icsneoc2_devicetype_rad_gigastar)
 #define ICSNEO_DEVICETYPE_RED2 ((devicetype_t)icsneoc2_devicetype_red2)
 #define ICSNEO_DEVICETYPE_ETHERBADGE ((devicetype_t)icsneoc2_devicetype_etherbadge)
-#define ICSNEO_DEVICETYPE_RAD_A2B ((devicetype_t)icsneoc2_devicetype_rad_a2b)
 #define ICSNEO_DEVICETYPE_RADEPSILON ((devicetype_t)icsneoc2_devicetype_rad_epsilon)
 #define ICSNEO_DEVICETYPE_RADEPSILONXL ((devicetype_t)icsneoc2_devicetype_rad_epsilon_xl)
 #define ICSNEO_DEVICETYPE_RADGALAXY2 ((devicetype_t)icsneoc2_devicetype_rad_galaxy2)

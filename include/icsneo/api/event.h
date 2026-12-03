@@ -105,7 +105,7 @@ public:
 		WiVIStackRefreshFailed = 0x2036,
 		WiVIUploadStackOverflow = 0x2037,
 		I2CMessageExceedsMaxLength = 0x2038,
-		A2BMessageIncompleteFrame = 0x2039,
+		// 0x2039 was A2BMessageIncompleteFrame, do not reuse
 		CoreminiUploadVersionMismatch = 0x2040,
 		DiskNotConnected = 0x2041,
 		UnexpectedResponse = 0x2042,

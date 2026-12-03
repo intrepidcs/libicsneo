@@ -29,7 +29,6 @@ Instructions for installing each API can be found in its respective documentatio
 - neoVI ION
 - neoVI PLASMA
 - neoVI RED 2
-- RAD-A2B
 - RAD-Argos
 - RAD-Comet 2
 - RAD-Comet 3

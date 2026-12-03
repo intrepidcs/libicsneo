@@ -718,7 +718,6 @@ static_assert(sizeof(Fire3LinuxSettings) == FIRE3LINUXSETTINGS_SIZE, "Fire3Linux
 #define CMP_STREAMS_FIRE3FR (10)
 #define CMP_STREAMS_FIRE3T1SLIN (10)
 #define CMP_STREAMS_RED2 (10)
-#define CMP_STREAMS_A2B (3)
 #define CMP_STREAMS_GIGASTAR (10)
 
 /* CMP Network Enables */

@@ -71,7 +71,6 @@ void init_event(pybind11::module_& m) {
 		.value("WiVIStackRefreshFailed", APIEvent::Type::WiVIStackRefreshFailed)
 		.value("WiVIUploadStackOverflow", APIEvent::Type::WiVIUploadStackOverflow)
 		.value("I2CMessageExceedsMaxLength", APIEvent::Type::I2CMessageExceedsMaxLength)
-		.value("A2BMessageIncompleteFrame", APIEvent::Type::A2BMessageIncompleteFrame)
 		.value("CoreminiUploadVersionMismatch", APIEvent::Type::CoreminiUploadVersionMismatch)
 		.value("DiskNotConnected", APIEvent::Type::DiskNotConnected)
 		.value("UnexpectedResponse", APIEvent::Type::UnexpectedResponse)

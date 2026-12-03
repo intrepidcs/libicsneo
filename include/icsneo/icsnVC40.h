@@ -225,6 +225,10 @@ typedef unsigned __int64 uint64_t;
 #define NETID_LIN_14 568
 #define NETID_LIN_15 569
 #define NETID_LIN_16 570
+#define NETID_UART5 571
+#define NETID_UART6 572
+#define NETID_UART7 573
+#define NETID_UART8 574
 
 /* Upper boundry of Network IDs */
 #define NETID_MAX 100
@@ -259,7 +263,7 @@ typedef unsigned __int64 uint64_t;
 #define NEODEVICE_RED2 (0x00000014)
 #define NEODEVICE_FIRE2_REDLINE_DEPRECATED (0x00000015)
 #define NEODEVICE_ETHER_BADGE_DEPRECATED (0x00000016)
-#define NEODEVICE_RAD_A2B (0x00000017)
+// 0x00000017 reserved: was NEODEVICE_RAD_A2B (removed, #12929). Do not reuse.
 #define NEODEVICE_RADEPSILON (0x00000018)
 #define NEODEVICE_OBD2_SIM_DOIP_DEPRECATED (0x00000019)
 #define NEODEVICE_OBD2_DEV_DEPRECATED (0x0000001a)
@@ -281,6 +285,7 @@ typedef unsigned __int64 uint64_t;
 #define NEODEVICE_FIRE3_T1S_LIN (0x0000002A)
 #define NEODEVICE_FIRE3_T1S_SENT (0x0000002B)
 #define NEODEVICE_RADARGOS (0x0000002C)
+#define NEODEVICE_RADPHOBOS2 (0x0000002D)
 
 #define NEODEVICE_RED_DEPRECATED (0x00000040)
 #define NEODEVICE_ECU_DEPRECATED (0x00000080)
@@ -313,7 +318,7 @@ typedef unsigned __int64 uint64_t;
 #define NEODEVICE_NEOECUCHIP NEODEVICE_IEVB_DEPRECATED
 //clang-format on
 
-#define DEVICECOUNT_FOR_EXPLORER (32) //this value will be checked by the NeoViExplorer after #6453!
+#define DEVICECOUNT_FOR_EXPLORER (31) //this value will be checked by the NeoViExplorer after #6453!
 
 #define ISO15765_2_NETWORK_HSCAN 0x01
 #define ISO15765_2_NETWORK_MSCAN 0x02
@@ -592,7 +597,6 @@ typedef struct _stAPIFirmwareInfo
 #define CMP_STREAMS_FIRE3FR (10)
 #define CMP_STREAMS_FIRE3T1SLIN (10)
 #define CMP_STREAMS_RED2 (10)
-#define CMP_STREAMS_A2B (3)
 #define CMP_STREAMS_GIGASTAR (10)
 #define CMP_STREAMS_GIGASTAR2 (10)
 #define CMP_STREAMS_COMET (10)
@@ -1044,12 +1048,6 @@ typedef union _stChipVersions
 
 	struct
 	{
-		uint8_t zynq_core_major;
-		uint8_t zynq_core_minor;
-	} rad_a2b_versions;
-
-	struct
-	{
 		uint8_t mchip_major;
 		uint8_t mchip_minor;
 	} epsilon_versions;
@@ -1263,13 +1261,24 @@ typedef struct OP_ETH_SETTINGS_t
 } OP_ETH_SETTINGS;
 #define OP_ETH_SETTINGS_SIZE 16
 
+#define ETHERNET_SETTINGS_FLAG_EEE_DISABLED 0x01
+
 typedef struct ETHERNET_SETTINGS_t
 {
 	uint8_t duplex; /* 0 = half, 1 = full */
 	uint8_t link_speed;
 	uint8_t auto_neg;
 	uint8_t led_mode;
-	uint8_t rsvd[4];
+	union
+	{
+		uint8_t rsvd[4];
+		struct
+		{
+			uint8_t rsvd_0; /* 0xE2: use ETHERNET_SETTINGS2 */
+			uint8_t flags;
+			uint8_t rsvd_1[2];
+		};
+	};
 } ETHERNET_SETTINGS;
 #define ETHERNET_SETTINGS_SIZE 8
 
@@ -2674,79 +2683,6 @@ typedef struct _SRADStar2Settings
 } SRADStar2Settings;
 
 #define SRADStar2Settings_SIZE 422
-
-typedef enum
-{
-	tdmModeTDM2 = 0,
-	tdmModeTDM4,
-	tdmModeTDM8,
-	tdmModeTDM12,
-	tdmModeTDM16,
-	tdmModeTDM20,
-	tdmModeTDM24,
-	tdmModeTDM32,
-} A2BTDMMode;
-
-typedef enum
-{
-	a2bNodeTypeMonitor = 0,
-	a2bNodeTypeMaster,
-	a2bNodeTypeSlave,
-} A2BNodeType;
-
-#define A2B_SETTINGS_FLAG_16BIT 0x01
-
-typedef struct
-{
-	uint8_t tdmMode; // see enum A2BTDMMode
-	uint8_t upstreamChannelOffset;
-	uint8_t downstreamChannelOffset;
-	uint8_t nodeType; // see enum A2BNodeType
-	/* 
-	 * bit0: 16-bit channel width
-	 */
-	uint8_t flags;
-	uint8_t reserved[15];
-} A2BMonitorSettings;
-#define A2BMonitorSettings_SIZE 20
-
-typedef struct _SRADA2BSettings
-{
-	uint16_t perf_en;
-	struct
-	{
-		uint16_t hwComLatencyTestEn : 1;
-		uint16_t disableUsbCheckOnBoot : 1;
-		uint16_t : 14;
-	} flags;
-	uint16_t network_enabled_on_boot;
-	CAN_SETTINGS can1;
-	CANFD_SETTINGS canfd1;
-	CAN_SETTINGS can2;
-	CANFD_SETTINGS canfd2;
-	LIN_SETTINGS lin1;
-	ISO9141_KEYWORD2000_SETTINGS iso9141_kwp_settings_1;
-	uint16_t iso_parity_1;
-	uint16_t iso_msg_termination_1;
-	uint64_t network_enables;		
-	uint64_t termination_enables;
-	TIMESYNC_ICSHARDWARE_SETTINGS timeSyncSettings;
-	RAD_REPORTING_SETTINGS reporting;
-	DISK_SETTINGS disk;
-	LOGGER_SETTINGS logger;
-	int16_t iso15765_separation_time_offset;
-	A2BMonitorSettings a2b_monitor;
-	A2BMonitorSettings a2b_node;
-	uint32_t pwr_man_timeout;
-	uint16_t pwr_man_enable;
-	ETHERNET_SETTINGS2 ethernet;
-	RAD_GPTP_SETTINGS gPTP;
-	uint64_t network_enables_5;
-	CMP_GLOBAL_DATA cmp_global_data;
-	CMP_NETWORK_DATA cmp_stream_data[CMP_STREAMS_A2B];
-} SRADA2BSettings;
-
-#define SRADA2BSettings_SIZE 416
 
 typedef struct _SRADMoon2Settings
 {
@@ -4414,8 +4350,9 @@ typedef struct _SNeoVIConnectSettings
 		uint32_t enableDefaultUpload : 1;
 		uint32_t reserved3 : 28;
 	} flags;
+	TIMESYNC_ICSHARDWARE_SETTINGS timeSync;
 } SNeoVIConnectSettings;
-#define SNeoVIConnectSettings_SIZE (628)
+#define SNeoVIConnectSettings_SIZE (632)
 
 #define GS_VERSION 5
 typedef struct _GLOBAL_SETTINGS
@@ -4446,7 +4383,6 @@ typedef struct _GLOBAL_SETTINGS
 		SFire3Settings fire3;
 		SFire3FlexraySettings fire3fr;
 		SFire3T1sLinSettings fire3t1slin;
-		SRADA2BSettings rad_a2b;
 		SRADEpsilonSettings epsilon;
 		SRADBMSSettings rad_bms;
 		SRADMoon3Settings radmoon3;
@@ -4496,7 +4432,7 @@ typedef enum _EDeviceSettingsType
 	DeviceRed2SettingsType,
 	DeviceRadMoonDuoSettingsTypeDeprecated,
 	DeviceEtherBadgeSettingsTypeDeprecated,
-	DeviceRADA2BSettingsType,
+	DeviceRADA2BSettingsTypeDeprecated,
 	DeviceRADEpsilonSettingsType,
 	DeviceOBD2LCSettingsType,
 	DeviceRADBMSSettingsType,
@@ -4541,7 +4477,6 @@ typedef struct _SDeviceSettings
 		SRADJupiterSettings jupiter;
 		SFire3Settings fire3;
 		SRed2Settings red2;
-		SRADA2BSettings rad_a2b;
 		SRADEpsilonSettings epsilon;
 		SRADBMSSettings rad_bms;
 		SRADMoon3Settings radmoon3;
@@ -5424,8 +5359,6 @@ CHECK_STRUCT_SIZE(VCAN4IndSettings);
 CHECK_STRUCT_SIZE(SRADJupiterSettings);
 CHECK_STRUCT_SIZE(SFire3Settings);
 CHECK_STRUCT_SIZE(SRed2Settings);
-CHECK_STRUCT_SIZE(SRADA2BSettings);
-CHECK_STRUCT_SIZE(A2BMonitorSettings);
 CHECK_STRUCT_SIZE(SRADEpsilonSettings);
 CHECK_STRUCT_SIZE(RAD_GPTP_SETTINGS);
 CHECK_STRUCT_SIZE(SRADBMSSettings);

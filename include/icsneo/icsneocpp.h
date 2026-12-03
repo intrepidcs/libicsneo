@@ -17,12 +17,9 @@
 #include "icsneo/communication/message/canerrormessage.h"
 #include "icsneo/communication/message/ethphymessage.h"
 #include "icsneo/communication/message/i2cmessage.h"
-#include "icsneo/communication/message/a2bmessage.h"
 #include "icsneo/communication/message/linmessage.h"
 #include "icsneo/communication/message/mdiomessage.h"
 #include "icsneo/communication/message/logdatamessage.h"
-
-#include "icsneo/communication/message/callback/streamoutput/a2bwavoutput.h"
 
 namespace icsneo {
 

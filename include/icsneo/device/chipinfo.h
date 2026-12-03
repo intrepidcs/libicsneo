@@ -23,8 +23,8 @@ struct ChipInfo {
 	 * the chip is enabled, so it will perform version deduction based on the default enabled chip. If
 	 * defaultEnabled is set to false, then this chip info may or may not apply to this device
 	 * 
-	 * Example: RADA2B RevA and RevB chips
-	 * 
+	 * Example: RevA and RevB chips
+	 *
 	 * Sometimes we can't deduce whether we have a RevA or RevB chip before entering the bootloader if the
 	 * device does not support component versions. These chips track the same version, so we assume that the
 	 * chip is RevA (RevA defaultEnabled=true, RevB defaultEnabled=false) and check during the bootloader 
@@ -33,7 +33,7 @@ struct ChipInfo {
 	ChipID id;
 	bool defaultEnabled = false;
 	const char* name = nullptr; // Chip user displayable name
-	const char* iefName = nullptr; // IEF name for a single segment chip (example RADA2B ZCHIP)
+	const char* iefName = nullptr; // IEF name for a single segment chip (example RADComet3 ZCHIP)
 	size_t versionIndex = 0; // Main and Secondary version index
 	FirmwareType fwType; // Firmwaare storagae type
 	std::vector<const char*> iefSegments; // IEF names for a multi segment chip (example RADGalaxy2 ZCHIP)

@@ -145,8 +145,7 @@ public:
 		I2C_04 = icsneoc2_netid_i2c_04, // previously I2C4
 		ETHERNET_02 = icsneoc2_netid_ethernet_02, // previously Ethernet2
 		ETHERNET_TX_WRAP = icsneoc2_netid_ethernet_tx_wrap,
-		A2B_01 = icsneoc2_netid_a2b_01, // previously A2B1
-		A2B_02 = icsneoc2_netid_a2b_02, // previously A2B2
+		// A2B_01 = 522, A2B_02 = 523, Old and unused
 		ETHERNET_03 = icsneoc2_netid_ethernet_03, // previously Ethernet3
 		WBMS_01 = icsneoc2_netid_wbms_01, // previously WBMS
 		DWCAN_09 = icsneoc2_netid_dwcan_09, // previously DWCAN9
@@ -201,7 +200,7 @@ public:
 		SWCAN = icsneoc2_network_type_swcan,
 		ISO9141 = icsneoc2_network_type_iso9141,
 		I2C = icsneoc2_network_type_i2c,
-		A2B = icsneoc2_network_type_a2b,
+		// A2B = 11, Old and unused
 		SPI = icsneoc2_network_type_spi,
 		MDIO = icsneoc2_network_type_mdio,
 		AutomotiveEthernet = icsneoc2_network_type_automotive_ethernet,
@@ -271,8 +270,7 @@ public:
 		I2C_03 = 55,
 		I2C_04 = 56,
 		ETHERNET_02 = 57,
-		A2B_01 = 58,
-		A2B_02 = 59,
+		// A2B_01 = 58, A2B_02 = 59, Old and unused
 		ETHERNET_03 = 60,
 		WBMS_01 = 61,
 		DWCAN_09 = 62,
@@ -327,7 +325,6 @@ public:
 			case Type::LSFTCAN: return "Low Speed Fault Tolerant CAN";
 			case Type::SWCAN: return "Single Wire CAN";
 			case Type::I2C: return "I2C";
-			case Type::A2B: return "A2B";
 			case Type::SPI: return "SPI";
 			case Type::MDIO: return "MDIO";
 			case Type::Invalid:
@@ -549,9 +546,6 @@ public:
 			case NetID::I2C_03:
 			case NetID::I2C_04:
 				return Type::I2C;
-			case NetID::A2B_01:
-			case NetID::A2B_02:
-				return Type::A2B;
 			case NetID::SPI_01:
 			case NetID::SPI_02:
 			case NetID::SPI_03:
@@ -713,8 +707,6 @@ public:
 			case NetID::I2C_04: return "I2C 04";
 			case NetID::ETHERNET_02: return "Ethernet 02";
 			case NetID::ETHERNET_TX_WRAP: return "Ethernet TX Wrap";
-			case NetID::A2B_01: return "A2B 01";
-			case NetID::A2B_02: return "A2B 02";
 			case NetID::DWCAN_09: return "DW CAN 09";
 			case NetID::DWCAN_10: return "DW CAN 10";
 			case NetID::DWCAN_11: return "DW CAN 11";
@@ -820,8 +812,6 @@ public:
 			case NetID::I2C_03: return CoreMini::I2C_03;
 			case NetID::I2C_04: return CoreMini::I2C_04;
 			case NetID::ETHERNET_02: return CoreMini::ETHERNET_02;
-			case NetID::A2B_01: return CoreMini::A2B_01;
-			case NetID::A2B_02: return CoreMini::A2B_02;
 			case NetID::ETHERNET_03: return CoreMini::ETHERNET_03;
 			case NetID::WBMS_01: return CoreMini::WBMS_01;
 			case NetID::DWCAN_09: return CoreMini::DWCAN_09;
@@ -926,8 +916,6 @@ public:
 			case CoreMini::I2C_03: return NetID::I2C_03;
 			case CoreMini::I2C_04: return NetID::I2C_04;
 			case CoreMini::ETHERNET_02: return NetID::ETHERNET_02;
-			case CoreMini::A2B_01: return NetID::A2B_01;
-			case CoreMini::A2B_02: return NetID::A2B_02;
 			case CoreMini::ETHERNET_03: return NetID::ETHERNET_03;
 			case CoreMini::WBMS_01: return NetID::WBMS_01;
 			case CoreMini::DWCAN_09: return NetID::DWCAN_09;

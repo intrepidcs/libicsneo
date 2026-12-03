@@ -95,7 +95,6 @@ static constexpr const char* ATOMIC_OPERATION_RETRIED = "An operation failed to 
 static constexpr const char* ATOMIC_OPERATION_COMPLETED_NONATOMICALLY = "An ideally-atomic operation was completed nonatomically.";
 static constexpr const char* WIVI_STACK_REFRESH_FAILED = "The Wireless neoVI stack encountered a communication error.";
 static constexpr const char* WIVI_UPLOAD_STACK_OVERFLOW = "The Wireless neoVI upload stack has encountered an overflow condition.";
-static constexpr const char* A2B_MESSAGE_INCOMPLETE_FRAME = "At least one of the frames of the A2B message does not contain samples for each channel and stream.";
 static constexpr const char* I2C_MESSAGE_EXCEED_MAX_LENGTH = "The I2C message was too long.";
 static constexpr const char* COREMINI_UPLOAD_VERSION_MISMATCH = "The version of the coremini engine on the device and the script uploaded are not the same.";
 static constexpr const char* DISK_NOT_CONNECTED = "The program tried to access a disk that is not connected.";
@@ -310,8 +309,6 @@ const char* APIEvent::DescriptionForType(Type type) {
 			return WIVI_UPLOAD_STACK_OVERFLOW;
 		case Type::I2CMessageExceedsMaxLength:
 			return I2C_MESSAGE_EXCEED_MAX_LENGTH;
-		case Type::A2BMessageIncompleteFrame:
-			return A2B_MESSAGE_INCOMPLETE_FRAME;
 		case Type::CoreminiUploadVersionMismatch:
 			return COREMINI_UPLOAD_VERSION_MISMATCH;
 		case Type::DiskNotConnected:

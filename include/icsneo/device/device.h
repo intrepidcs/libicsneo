@@ -137,7 +137,7 @@ public:
 		VividCANProUnused = 37, // The VividCAN Pro was double allocated
 		EtherBADGE = 38,
 		RADEpsilon = 39,
-		RADA2B = 40,
+		// 40 was RADA2B, do not reuse
 		SFPModule_88q2112 = 41,
 		RADGalaxy2 = 47,
 		RADwBMS = 48,

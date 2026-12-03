@@ -480,7 +480,6 @@ TEST(icsneoc2, test_icsneoc2_devicetype_t)
 	ASSERT_EQ(icsneoc2_devicetype_rad_gigastar, 0x00000013);
 	ASSERT_EQ(icsneoc2_devicetype_red2, 0x00000014);
 	ASSERT_EQ(icsneoc2_devicetype_etherbadge, 0x00000016);
-	ASSERT_EQ(icsneoc2_devicetype_rad_a2b, 0x00000017);
 	ASSERT_EQ(icsneoc2_devicetype_rad_epsilon, 0x00000018);
 	ASSERT_EQ(icsneoc2_devicetype_rad_epsilon_xl, 0x0000001e);
 	ASSERT_EQ(icsneoc2_devicetype_rad_galaxy2, 0x00000021);
@@ -544,7 +543,6 @@ TEST(icsneoc2, test_devicetype_enum_alignment)
 	ASSERT_EQ(icsneo::DeviceType::RADGigastar, icsneoc2_devicetype_rad_gigastar);
 	ASSERT_EQ(icsneo::DeviceType::RED2, icsneoc2_devicetype_red2);
 	ASSERT_EQ(icsneo::DeviceType::EtherBADGE, icsneoc2_devicetype_etherbadge);
-	ASSERT_EQ(icsneo::DeviceType::RAD_A2B, icsneoc2_devicetype_rad_a2b);
 	ASSERT_EQ(icsneo::DeviceType::RADEpsilon, icsneoc2_devicetype_rad_epsilon);
 	ASSERT_EQ(icsneo::DeviceType::RADEpsilonXL, icsneoc2_devicetype_rad_epsilon_xl);
 	ASSERT_EQ(icsneo::DeviceType::RADMoon3, icsneoc2_devicetype_rad_moon3);
@@ -595,7 +593,6 @@ TEST(icsneoc2, icsneoc2_network_type_t)
 	ASSERT_EQ(icsneoc2_network_type_swcan, 8);
 	ASSERT_EQ(icsneoc2_network_type_iso9141, 9);
 	ASSERT_EQ(icsneoc2_network_type_i2c, 10);
-	ASSERT_EQ(icsneoc2_network_type_a2b, 11);
 	ASSERT_EQ(icsneoc2_network_type_spi, 12);
 	ASSERT_EQ(icsneoc2_network_type_mdio, 13);
 	ASSERT_EQ(icsneoc2_network_type_automotive_ethernet, 14);
@@ -787,8 +784,6 @@ TEST(icsneoc2, test_icsneoc2_netid_t)
 	ASSERT_EQ(icsneoc2_netid_i2c_04, 519);
 	ASSERT_EQ(icsneoc2_netid_ethernet_02, 520);
 	ASSERT_EQ(icsneoc2_netid_ethernet_tx_wrap, 521);
-	ASSERT_EQ(icsneoc2_netid_a2b_01, 522);
-	ASSERT_EQ(icsneoc2_netid_a2b_02, 523);
 	ASSERT_EQ(icsneoc2_netid_ethernet_03, 524);
 	ASSERT_EQ(icsneoc2_netid_wbms_01, 532);
 	ASSERT_EQ(icsneoc2_netid_dwcan_09, 534);
@@ -923,7 +918,6 @@ TEST(icsneoc2, test_icsneoc2_chip_id_t)
 	ASSERT_EQ(icsneoc2_chip_id_rad4g_mchip, 90);
 	ASSERT_EQ(icsneoc2_chip_id_neovifire3_schip, 91);
 	ASSERT_EQ(icsneoc2_chip_id_radepsilon_mchip, 92);
-	ASSERT_EQ(icsneoc2_chip_id_rada2b_zchip, 93);
 	ASSERT_EQ(icsneoc2_chip_id_neoobd2dev_mchip, 94);
 	ASSERT_EQ(icsneoc2_chip_id_neoobd2dev_schip, 95);
 	ASSERT_EQ(icsneoc2_chip_id_neoobd2simdoip_mchip, 96);
@@ -946,7 +940,6 @@ TEST(icsneoc2, test_icsneoc2_chip_id_t)
 	ASSERT_EQ(icsneoc2_chip_id_radmoon3_mchip, 113);
 	ASSERT_EQ(icsneoc2_chip_id_radcomet2_zynq, 114);
 	ASSERT_EQ(icsneoc2_chip_id_vem_02_fr_zchip, 115);
-	ASSERT_EQ(icsneoc2_chip_id_rada2b_revb_zchip, 116);
 	ASSERT_EQ(icsneoc2_chip_id_radgigastar_ffg_zynq, 117);
 	ASSERT_EQ(icsneoc2_chip_id_vem_02_fr_fchip, 118);
 	ASSERT_EQ(icsneoc2_chip_id_connect_zchip, 121);
@@ -1061,7 +1054,6 @@ TEST(icsneoc2, test_chip_id_enum_alignment)
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RAD4G_MCHIP), icsneoc2_chip_id_rad4g_mchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::neoVIFIRE3_SCHIP), icsneoc2_chip_id_neovifire3_schip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADEpsilon_MCHIP), icsneoc2_chip_id_radepsilon_mchip);
-	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADA2B_ZCHIP), icsneoc2_chip_id_rada2b_zchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::neoOBD2Dev_MCHIP), icsneoc2_chip_id_neoobd2dev_mchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::neoOBD2Dev_SCHIP), icsneoc2_chip_id_neoobd2dev_schip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::neoOBD2SIMDoIP_MCHIP), icsneoc2_chip_id_neoobd2simdoip_mchip);
@@ -1084,7 +1076,6 @@ TEST(icsneoc2, test_chip_id_enum_alignment)
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADMoon3_MCHIP), icsneoc2_chip_id_radmoon3_mchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADComet2_ZYNQ), icsneoc2_chip_id_radcomet2_zynq);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::VEM_02_FR_ZCHIP), icsneoc2_chip_id_vem_02_fr_zchip);
-	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADA2B_REVB_ZCHIP), icsneoc2_chip_id_rada2b_revb_zchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::RADGigastar_FFG_ZYNQ), icsneoc2_chip_id_radgigastar_ffg_zynq);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::VEM_02_FR_FCHIP), icsneoc2_chip_id_vem_02_fr_fchip);
 	ASSERT_EQ(static_cast<icsneoc2_chip_id_t>(icsneo::ChipID::Connect_ZCHIP), icsneoc2_chip_id_connect_zchip);

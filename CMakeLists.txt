@@ -146,8 +146,6 @@ endif()
 
 set(SRC_FILES
 	communication/message/flexray/control/flexraycontrolmessage.cpp
-	communication/message/callback/streamoutput/a2bwavoutput.cpp
-	communication/message/a2bmessage.cpp
 	communication/message/apperrormessage.cpp
 	communication/message/neomessage.cpp
 	communication/message/ethphymessage.cpp
@@ -170,7 +168,6 @@ set(SRC_FILES
 	communication/message/iso15765message.cpp
 	communication/packet/flexraypacket.cpp
 	communication/packet/canpacket.cpp
-	communication/packet/a2bpacket.cpp
 	communication/packet/spipacket.cpp
 	communication/packet/ethernetpacket.cpp
 	communication/packet/versionpacket.cpp
@@ -503,7 +500,6 @@ if(LIBICSNEO_BUILD_UNIT_TESTS)
 		test/unit/ethernetpacketizertest.cpp
 		test/unit/i2cencoderdecodertest.cpp
 		test/unit/linencoderdecodertest.cpp
-		test/unit/a2bencoderdecodertest.cpp
 		test/unit/mdioencoderdecodertest.cpp
 		test/unit/livedataencoderdecodertest.cpp
 		test/unit/macsectest.cpp

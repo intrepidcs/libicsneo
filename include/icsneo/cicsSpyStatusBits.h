@@ -18,9 +18,6 @@
 
 // WARNING: The following bit conflicts were detected:
 // spystatus value 0x10000000: // VSI value 'SPY_STATUS_VSI_IFR_CRC_BIT' conflicts with common value 'SPY_STATUS_PDU'
-// spystatus value 0x10000000: // A2B value 'SPY_STATUS_A2B_CONTROL' conflicts with common value 'SPY_STATUS_PDU'
-// spystatus value 0x08: // A2B value 'SPY_STATUS_A2B_SCF_VALID_WAITING' conflicts with common value 'SPY_STATUS_REMOTE_FRAME'
-// spystatus value 0x40000000: // A2B value 'SPY_STATUS_A2B_UPSTREAM' conflicts with common value 'SPY_STATUS_HIGH_SPEED'
 // spystatus value 0x10000000: // FLEXRAY value 'SPY_STATUS_FLEXRAY_PDU' conflicts with common value 'SPY_STATUS_PDU'
 // spystatus value 0x40000000: // FLEXRAY value 'SPY_STATUS_FLEXRAY_PDU_UPDATE_BIT_SET' conflicts with common value 'SPY_STATUS_HIGH_SPEED'
 // spystatus value 0x08: // FLEXRAY value 'SPY_STATUS_FLEXRAY_PDU_NO_UPDATE_BIT' conflicts with common value 'SPY_STATUS_REMOTE_FRAME'
@@ -66,13 +63,6 @@
 #define SPY_STATUS_PDU                           0x10000000   // PDU message 
 #define SPY_STATUS_HIGH_SPEED                    0x40000000   // High speed 
 #define SPY_STATUS_EXTENDED                      0x80000000   // Extended - if this bit is set than decode StatusBitField3 in AckBytes 
-
-// SPYSTATUS - A2B protocol bits
-// |o!x!.oooo|oooo.oooo|oooo.oo-o|oo-o.!ooo| 
-#define SPY_STATUS_A2B_SCF_VALID_WAITING         0x08         // A2B SCF valid waiting 
-#define SPY_STATUS_A2B_CONTROL                   0x10000000   // A2B control message 
-#define SPY_STATUS_A2B_MONITOR                   0x20000000   // A2B monitor message 
-#define SPY_STATUS_A2B_UPSTREAM                  0x40000000   // A2B upstream message 
 
 // SPYSTATUS - CAN protocol bits
 // |ooxo.oooo|oooo.oooo|oooo.ooxo|ooxo.oooo| 

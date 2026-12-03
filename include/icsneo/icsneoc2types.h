@@ -38,7 +38,6 @@ typedef enum _icsneoc2_devicetype_t {
 	icsneoc2_devicetype_rad_gigastar = 0x00000013,
 	icsneoc2_devicetype_red2 = 0x00000014,
 	icsneoc2_devicetype_etherbadge = 0x00000016,
-	icsneoc2_devicetype_rad_a2b = 0x00000017,
 	icsneoc2_devicetype_rad_epsilon = 0x00000018,
 	icsneoc2_devicetype_rad_epsilon_xl = 0x0000001e,
 	icsneoc2_devicetype_rad_galaxy2 = 0x00000021,
@@ -93,7 +92,7 @@ typedef enum _icsneoc2_network_type_t {
 	icsneoc2_network_type_swcan = 8, // SWCAN (Single-Wire CAN)
 	icsneoc2_network_type_iso9141 = 9, // ISO 9141-2 (K-Line)
 	icsneoc2_network_type_i2c = 10, // I2C (Inter-Integrated Circuit)
-	icsneoc2_network_type_a2b = 11, // A2B (Automotive Audio Bus)
+	// 11 was A2B, do not reuse
 	icsneoc2_network_type_spi = 12, // SPI (Serial Peripheral Interface)
 	icsneoc2_network_type_mdio = 13, // MDIO (Management Data Input/Output)
 	icsneoc2_network_type_automotive_ethernet = 14, // Automotive Ethernet
@@ -230,8 +229,7 @@ typedef enum _icsneoc2_netid_t {
 	icsneoc2_netid_i2c_04 = 519,
 	icsneoc2_netid_ethernet_02 = 520,
 	icsneoc2_netid_ethernet_tx_wrap = 521,
-	icsneoc2_netid_a2b_01 = 522,
-	icsneoc2_netid_a2b_02 = 523,
+	// 522 and 523 were A2B, do not reuse
 	icsneoc2_netid_ethernet_03 = 524,
 	icsneoc2_netid_wbms_01 = 532,
 	icsneoc2_netid_dwcan_09 = 534,
@@ -648,7 +646,6 @@ typedef enum _icsneoc2_chip_id_t {
 	icsneoc2_chip_id_rad4g_mchip = 90,
 	icsneoc2_chip_id_neovifire3_schip = 91,
 	icsneoc2_chip_id_radepsilon_mchip = 92,
-	icsneoc2_chip_id_rada2b_zchip = 93,
 	icsneoc2_chip_id_neoobd2dev_mchip = 94,
 	icsneoc2_chip_id_neoobd2dev_schip = 95,
 	icsneoc2_chip_id_neoobd2simdoip_mchip = 96,
@@ -671,7 +668,6 @@ typedef enum _icsneoc2_chip_id_t {
 	icsneoc2_chip_id_radmoon3_mchip = 113,
 	icsneoc2_chip_id_radcomet2_zynq = 114,
 	icsneoc2_chip_id_vem_02_fr_zchip = 115,
-	icsneoc2_chip_id_rada2b_revb_zchip = 116,
 	icsneoc2_chip_id_radgigastar_ffg_zynq = 117,
 	icsneoc2_chip_id_vem_02_fr_fchip = 118,
 	icsneoc2_chip_id_radbms_wil = 119,

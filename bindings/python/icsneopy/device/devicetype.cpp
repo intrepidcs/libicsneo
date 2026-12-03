@@ -32,7 +32,6 @@ void init_devicetype(pybind11::module_& m) {
 		.value("RADGigastar", DeviceType::Enum::RADGigastar)
 		.value("RED2", DeviceType::Enum::RED2)
 		.value("EtherBADGE", DeviceType::Enum::EtherBADGE)
-		.value("RAD_A2B", DeviceType::Enum::RAD_A2B)
 		.value("RADEpsilon", DeviceType::Enum::RADEpsilon)
 		.value("RADEpsilonXL", DeviceType::Enum::RADEpsilonXL)
 		.value("RADGalaxy2", DeviceType::Enum::RADGalaxy2)

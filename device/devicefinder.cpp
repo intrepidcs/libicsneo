@@ -130,10 +130,6 @@ std::vector<std::shared_ptr<Device>> DeviceFinder::FindAll() {
 		makeIfSerialMatches<NeoVIPLASMA>(dev, newFoundDevices);
 		#endif
 
-		#ifdef __RADA2B_H_
-		makeIfSerialMatches<RADA2B>(dev, newFoundDevices);
-		#endif
-
 		#ifdef __RADCOMET2_H_
 		makeIfSerialRangeMatches<RADComet2>(dev, newFoundDevices);
 		#endif
@@ -299,10 +295,6 @@ const std::vector<DeviceType>& DeviceFinder::GetSupportedDevices() {
 
 		#ifdef __NEOVIPLASMA_H_
 		NeoVIPLASMA::DEVICE_TYPE,
-		#endif
-
-		#ifdef __RADA2B_H_
-		RADA2B::DEVICE_TYPE,
 		#endif
 
 		#ifdef __RADCOMET2_H_
