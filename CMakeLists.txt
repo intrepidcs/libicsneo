@@ -150,6 +150,7 @@ set(SRC_FILES
 	communication/message/neomessage.cpp
 	communication/message/ethphymessage.cpp
 	communication/message/linmessage.cpp
+	communication/message/uartmessage.cpp
 	communication/message/livedatamessage.cpp
 	communication/message/logdatamessage.cpp
 	communication/message/tc10statusmessage.cpp
@@ -500,6 +501,7 @@ if(LIBICSNEO_BUILD_UNIT_TESTS)
 		test/unit/ethernetpacketizertest.cpp
 		test/unit/i2cencoderdecodertest.cpp
 		test/unit/linencoderdecodertest.cpp
+		test/unit/uartencoderdecodertest.cpp
 		test/unit/mdioencoderdecodertest.cpp
 		test/unit/livedataencoderdecodertest.cpp
 		test/unit/macsectest.cpp

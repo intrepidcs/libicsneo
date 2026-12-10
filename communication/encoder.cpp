@@ -11,6 +11,7 @@
 #include "icsneo/communication/packet/i2cpacket.h"
 #include "icsneo/communication/message/i2cmessage.h"
 #include "icsneo/communication/packet/linpacket.h"
+#include "icsneo/communication/message/uartmessage.h"
 #include "icsneo/communication/packet/mdiopacket.h"
 #include "icsneo/communication/packet/spipacket.h"
 
@@ -111,6 +112,17 @@ bool Encoder::encode(const Packetizer& packetizer, std::vector<uint8_t>& result,
 					}
 					break;
 				} // End of Network::Type::LIN
+				case Network::Type::UART: {
+					auto uartmsg = std::dynamic_pointer_cast<UARTMessage>(message);
+					if(!uartmsg) {
+						report(APIEvent::Type::MessageFormattingError, APIEvent::Severity::Error);
+						return false;
+					}
+					buffer = &result;
+					if(!UARTMessage::EncodeFromMessage(*uartmsg, result, report))
+						return false;
+					break;
+				} // End of Network::Type::UART
 				case Network::Type::MDIO: {
 					auto mdiomsg = std::dynamic_pointer_cast<MDIOMessage>(message);
 					if(!mdiomsg) {

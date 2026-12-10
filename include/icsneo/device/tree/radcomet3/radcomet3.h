@@ -34,6 +34,9 @@ public:
 			Network::NetID::LIN_01,
 			Network::NetID::ISO9141_01,
 
+			Network::NetID::UART_01,
+			Network::NetID::UART_02,
+
 			Network::NetID::MDIO_01,
 			Network::NetID::MDIO_02,
 

@@ -7,6 +7,7 @@
 #include <icsneo/device/devicetype.h>
 #include <icsneo/device/chipid.h>
 #include <icsneo/communication/message/linmessage.h>
+#include <icsneo/communication/message/uartmessage.h>
 #include <icsneo/communication/message/canmessage.h>
 #include <icsneo/communication/message/canerrormessage.h>
 #include <icsneo/communication/message/apperrormessage.h>
@@ -213,6 +214,13 @@ TEST(icsneoc2, test_icsneoc2_error_invalid_parameters_and_invalid_device)
 	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_lin_err_flags_get(NULL, NULL));
 	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_lin_status_flags_get(NULL, NULL));
 	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_lin_calc_checksum(NULL));
+
+	// UART message NULL parameter checks
+	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_is_uart(NULL, NULL));
+	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_uart_create(NULL));
+	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_uart_props_get(NULL, NULL));
+	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_uart_props_set(NULL, false));
+	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_message_uart_err_flags_get(NULL, NULL));
 
 	// Test utility functions with NULL parameters
 	ASSERT_EQ(icsneoc2_error_invalid_parameters, icsneoc2_version_get(NULL, NULL));
@@ -1094,6 +1102,85 @@ TEST(icsneoc2, test_lin_message_calc_checksum)
 	icsneoc2_message_free(msg);
 }
 
+// A UART message longer than a CAN FD frame
+static constexpr size_t UARTTestDataLength = 1500;
+
+TEST(icsneoc2, test_uart_message_create_and_props)
+{
+	icsneoc2_message_t* msg = nullptr;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_create(&msg));
+	ASSERT_NE(msg, nullptr);
+
+	bool is_uart = false, is_frame = false, is_can = true;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_is_uart(msg, &is_uart));
+	ASSERT_TRUE(is_uart);
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_is_frame(msg, &is_frame));
+	ASSERT_TRUE(is_frame);
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_is_can(msg, &is_can));
+	ASSERT_FALSE(is_can);
+
+	bool break_before = true;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_props_get(msg, &break_before));
+	ASSERT_FALSE(break_before);
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_props_set(msg, true));
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_props_get(msg, &break_before));
+	ASSERT_TRUE(break_before);
+
+	uint8_t data[UARTTestDataLength];
+	for(size_t i = 0; i < sizeof(data); i++) {
+		data[i] = static_cast<uint8_t>(i);
+	}
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_data_set(msg, data, sizeof(data)));
+	uint8_t read_data[UARTTestDataLength] = {0};
+	size_t read_len = sizeof(read_data);
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_data_get(msg, read_data, &read_len));
+	ASSERT_EQ(read_len, sizeof(data));
+	ASSERT_EQ(memcmp(data, read_data, sizeof(data)), 0);
+
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_netid_set(msg, icsneoc2_netid_uart_02));
+	icsneoc2_netid_t netid = 0;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_netid_get(msg, &netid));
+	ASSERT_EQ(netid, icsneoc2_netid_uart_02);
+	icsneoc2_network_type_t network_type = 0;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_network_type_get(msg, &network_type));
+	ASSERT_EQ(network_type, icsneoc2_network_type_uart);
+
+	icsneoc2_message_free(msg);
+}
+
+TEST(icsneoc2, test_uart_message_err_flags)
+{
+	icsneoc2_message_t message;
+	auto uart = std::make_shared<UARTMessage>();
+	message.message = uart;
+
+	icsneoc2_uart_err_flags_t err_flags = 0xFFFFFFFF;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_err_flags_get(&message, &err_flags));
+	ASSERT_EQ(err_flags, 0u);
+
+	uart->parityError = true;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_err_flags_get(&message, &err_flags));
+	ASSERT_EQ(err_flags, static_cast<icsneoc2_uart_err_flags_t>(ICSNEOC2_UART_ERR_PARITY));
+
+	uart->parityError = false;
+	uart->framingError = true;
+	uart->rxDropped = true;
+	uart->txAborted = true;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_uart_err_flags_get(&message, &err_flags));
+	ASSERT_EQ(err_flags, static_cast<icsneoc2_uart_err_flags_t>(ICSNEOC2_UART_ERR_FRAMING | ICSNEOC2_UART_ERR_RX_DROPPED | ICSNEOC2_UART_ERR_TX_ABORTED));
+
+	// UART calls on a CAN message should fail
+	icsneoc2_message_t* can_msg = nullptr;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_can_create(&can_msg));
+	bool value = false;
+	ASSERT_EQ(icsneoc2_error_success, icsneoc2_message_is_uart(can_msg, &value));
+	ASSERT_FALSE(value);
+	ASSERT_EQ(icsneoc2_error_invalid_type, icsneoc2_message_uart_props_get(can_msg, &value));
+	ASSERT_EQ(icsneoc2_error_invalid_type, icsneoc2_message_uart_props_set(can_msg, true));
+	ASSERT_EQ(icsneoc2_error_invalid_type, icsneoc2_message_uart_err_flags_get(can_msg, &err_flags));
+	icsneoc2_message_free(can_msg);
+}
+
 TEST(icsneoc2, test_icsneoc2_eth_create)
 {
 	// NULL parameter should fail
@@ -1347,10 +1434,10 @@ TEST(icsneoc2, test_enum_maxsize)
 {
 	// maxsize is derived from the last enum value, so only device types added after obd2_sim change it.
 	ASSERT_EQ(icsneoc2_devicetype_maxsize, 0x80000001);
-	ASSERT_EQ(icsneoc2_network_type_maxsize, 15);
+	ASSERT_EQ(icsneoc2_network_type_maxsize, 16);
 	ASSERT_EQ(icsneoc2_tc10_wake_status_maxsize, 2);
 	ASSERT_EQ(icsneoc2_tc10_sleep_status_maxsize, 4);
-	ASSERT_EQ(icsneoc2_netid_maxsize, 571);
+	ASSERT_EQ(icsneoc2_netid_maxsize, 575);
 	ASSERT_EQ(icsneoc2_chip_id_maxsize, 139);
 	ASSERT_EQ(icsneoc2_can_error_code_maxsize, 8);
 }

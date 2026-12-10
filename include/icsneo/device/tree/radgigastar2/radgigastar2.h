@@ -64,6 +64,9 @@ public:
 			Network::NetID::LIN_15,
 			Network::NetID::LIN_16,
 
+			Network::NetID::UART_01,
+			Network::NetID::UART_02,
+
 			Network::NetID::I2C_01,
 			Network::NetID::I2C_02,
 

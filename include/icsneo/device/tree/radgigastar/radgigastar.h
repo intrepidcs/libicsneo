@@ -207,6 +207,9 @@ protected:
 
 			Network::NetID::LIN_01,
 
+			Network::NetID::UART_01,
+			Network::NetID::UART_02,
+
 			Network::NetID::FLEXRAY_01,
 			Network::NetID::FLEXRAY_01A,
 			Network::NetID::FLEXRAY_01B,
@@ -237,6 +240,9 @@ protected:
 			Network::NetID::AE_02,
 
 			Network::NetID::LIN_01,
+
+			Network::NetID::UART_01,
+			Network::NetID::UART_02,
 
 			// FlexRay is Receive Only
 

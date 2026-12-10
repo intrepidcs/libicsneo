@@ -97,6 +97,10 @@ public:
 		UART_02 = icsneoc2_netid_uart_02, // previously UART2
 		UART_03 = icsneoc2_netid_uart_03, // previously UART3
 		UART_04 = icsneoc2_netid_uart_04, // previously UART4
+		UART_05 = icsneoc2_netid_uart_05,
+		UART_06 = icsneoc2_netid_uart_06,
+		UART_07 = icsneoc2_netid_uart_07,
+		UART_08 = icsneoc2_netid_uart_08,
 		SWCAN_02 = icsneoc2_netid_swcan_02, // previously SWCAN2
 		ETHERNET_DAQ = icsneoc2_netid_ethernet_daq, // previously Ethernet_DAQ
 		Data_To_Host = icsneoc2_netid_data_to_host,
@@ -204,6 +208,7 @@ public:
 		SPI = icsneoc2_network_type_spi,
 		MDIO = icsneoc2_network_type_mdio,
 		AutomotiveEthernet = icsneoc2_network_type_automotive_ethernet,
+		UART = icsneoc2_network_type_uart,
 
 		// This must always be last entry
 		Maxsize = icsneoc2_network_type_maxsize,
@@ -311,6 +316,12 @@ public:
 		LIN_14 = 98,
 		LIN_15 = 99,
 		LIN_16 = 100,
+		UART_03 = 101,
+		UART_04 = 102,
+		UART_05 = 103,
+		UART_06 = 104,
+		UART_07 = 105,
+		UART_08 = 106,
 	};
 	static const char* GetTypeString(Type type) {
 		switch(type) {
@@ -327,6 +338,7 @@ public:
 			case Type::I2C: return "I2C";
 			case Type::SPI: return "SPI";
 			case Type::MDIO: return "MDIO";
+			case Type::UART: return "UART";
 			case Type::Invalid:
 			default:
 				return "Invalid Type";
@@ -581,6 +593,15 @@ public:
 			case NetID::AE_15:
 			case NetID::AE_16:
 				return Type::AutomotiveEthernet;
+			case NetID::UART_01:
+			case NetID::UART_02:
+			case NetID::UART_03:
+			case NetID::UART_04:
+			case NetID::UART_05:
+			case NetID::UART_06:
+			case NetID::UART_07:
+			case NetID::UART_08:
+				return Type::UART;
 			default:
 				return Type::Other;
 		}
@@ -656,6 +677,10 @@ public:
 			case NetID::UART_02: return "UART 02";
 			case NetID::UART_03: return "UART 03";
 			case NetID::UART_04: return "UART 04";
+			case NetID::UART_05: return "UART 05";
+			case NetID::UART_06: return "UART 06";
+			case NetID::UART_07: return "UART 07";
+			case NetID::UART_08: return "UART 08";
 			case NetID::SWCAN_02: return "SW CAN 02";
 			case NetID::ETHERNET_DAQ: return "Ethernet DAQ";
 			case NetID::Data_To_Host: return "Data To Host";
@@ -773,6 +798,12 @@ public:
 			case NetID::FLEXRAY_01A: return CoreMini::FLEXRAY_01A;
 			case NetID::UART_01: return CoreMini::UART_01;
 			case NetID::UART_02: return CoreMini::UART_02;
+			case NetID::UART_03: return CoreMini::UART_03;
+			case NetID::UART_04: return CoreMini::UART_04;
+			case NetID::UART_05: return CoreMini::UART_05;
+			case NetID::UART_06: return CoreMini::UART_06;
+			case NetID::UART_07: return CoreMini::UART_07;
+			case NetID::UART_08: return CoreMini::UART_08;
 			case NetID::LIN_05: return CoreMini::LIN_05;
 			case NetID::MOST_25: return CoreMini::MOST_25;
 			case NetID::MOST_50: return CoreMini::MOST_50;
@@ -877,6 +908,12 @@ public:
 			case CoreMini::FLEXRAY_01A: return NetID::FLEXRAY_01A;
 			case CoreMini::UART_01: return NetID::UART_01;
 			case CoreMini::UART_02: return NetID::UART_02;
+			case CoreMini::UART_03: return NetID::UART_03;
+			case CoreMini::UART_04: return NetID::UART_04;
+			case CoreMini::UART_05: return NetID::UART_05;
+			case CoreMini::UART_06: return NetID::UART_06;
+			case CoreMini::UART_07: return NetID::UART_07;
+			case CoreMini::UART_08: return NetID::UART_08;
 			case CoreMini::LIN_05: return NetID::LIN_05;
 			case CoreMini::MOST_25: return NetID::MOST_25;
 			case CoreMini::MOST_50: return NetID::MOST_50;

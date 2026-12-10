@@ -35,6 +35,9 @@ public:
 
 			Network::NetID::LIN_01,
 			Network::NetID::ISO9141_01,
+
+			Network::NetID::UART_01,
+			Network::NetID::UART_02,
 		};
 		return supportedNetworks;
 	}

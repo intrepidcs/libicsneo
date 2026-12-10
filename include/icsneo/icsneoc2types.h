@@ -99,6 +99,7 @@ typedef enum _icsneoc2_network_type_t {
 	icsneoc2_network_type_spi = 12, // SPI (Serial Peripheral Interface)
 	icsneoc2_network_type_mdio = 13, // MDIO (Management Data Input/Output)
 	icsneoc2_network_type_automotive_ethernet = 14, // Automotive Ethernet
+	icsneoc2_network_type_uart = 15, // UART, such as UART over a CAN transceiver
 
 	// Must be the last entry, Don't use as a network type.
 	icsneoc2_network_type_maxsize,
@@ -272,6 +273,10 @@ typedef enum _icsneoc2_netid_t {
 	icsneoc2_netid_lin_14 = 568,
 	icsneoc2_netid_lin_15 = 569,
 	icsneoc2_netid_lin_16 = 570,
+	icsneoc2_netid_uart_05 = 571,
+	icsneoc2_netid_uart_06 = 572,
+	icsneoc2_netid_uart_07 = 573,
+	icsneoc2_netid_uart_08 = 574,
 
 	// Must be the last entry, Don't use as a NetID.
 	icsneoc2_netid_maxsize,

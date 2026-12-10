@@ -520,6 +520,70 @@ icsneoc2_error_t icsneoc2_message_lin_status_flags_get(const icsneoc2_message_t*
  */
 icsneoc2_error_t icsneoc2_message_lin_calc_checksum(icsneoc2_message_t* message);
 
+// ---- UART Messages ----
+
+// UART error flags bitmask
+#define ICSNEOC2_UART_ERR_PARITY     0x01 // The last data byte failed its parity check
+#define ICSNEOC2_UART_ERR_FRAMING    0x02 // The last data byte had no stop bit
+#define ICSNEOC2_UART_ERR_RX_DROPPED 0x04 // The device lost received bytes somewhere before this message
+#define ICSNEOC2_UART_ERR_TX_ABORTED 0x08 // The device gave up on the transmit, the data is what was asked for
+
+typedef uint32_t icsneoc2_uart_err_flags_t;
+
+/**
+ * Check if a message is a UART message, such as UART over a CAN transceiver.
+ *
+ * @param[in] message The message to check.
+ * @param[out] is_uart Pointer to a bool to copy the UART status of the message into.
+ *
+ * @return icsneoc2_error_t icsneoc2_error_success if successful, icsneoc2_error_invalid_parameters otherwise.
+ */
+icsneoc2_error_t icsneoc2_message_is_uart(icsneoc2_message_t* message, bool* is_uart);
+
+/**
+ * Create a UART message. Set the network with icsneoc2_message_netid_set and the data with
+ * icsneoc2_message_data_set.
+ *
+ * @param[out] message Pointer to receive the new UART message handle.
+ *
+ * @return icsneoc2_error_t icsneoc2_error_success if successful.
+ *
+ * @see icsneoc2_message_free
+ */
+icsneoc2_error_t icsneoc2_message_uart_create(icsneoc2_message_t** message);
+
+/**
+ * Get the UART-specific properties of a message.
+ *
+ * @param[in] message The message to query (must be a UART message).
+ * @param[out] break_before Pointer to receive whether a break goes out (transmit) or came in (receive) before the data.
+ *
+ * @return icsneoc2_error_t icsneoc2_error_success if successful, icsneoc2_error_invalid_type if not a UART message.
+ */
+icsneoc2_error_t icsneoc2_message_uart_props_get(const icsneoc2_message_t* message, bool* break_before);
+
+/**
+ * Set the UART-specific properties of a message.
+ *
+ * @param[in] message The message to modify (must be a UART message).
+ * @param[in] break_before True to send a break before the data.
+ *
+ * @return icsneoc2_error_t icsneoc2_error_success if successful, icsneoc2_error_invalid_type if not a UART message.
+ */
+icsneoc2_error_t icsneoc2_message_uart_props_set(icsneoc2_message_t* message, bool break_before);
+
+/**
+ * Get the UART error flags of a message.
+ *
+ * @param[in] message The message to query (must be a UART message).
+ * @param[out] err_flags Pointer to receive the error flags bitmask.
+ *
+ * @return icsneoc2_error_t icsneoc2_error_success if successful, icsneoc2_error_invalid_type if not a UART message.
+ *
+ * @see ICSNEOC2_UART_ERR_*
+ */
+icsneoc2_error_t icsneoc2_message_uart_err_flags_get(const icsneoc2_message_t* message, icsneoc2_uart_err_flags_t* err_flags);
+
 /**
  * Get the network type of a message
  *

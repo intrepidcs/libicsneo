@@ -12,6 +12,7 @@
 #include "icsneo/communication/message/flexray/control/flexraycontrolmessage.h"
 #include "icsneo/communication/message/i2cmessage.h"
 #include "icsneo/communication/message/linmessage.h"
+#include "icsneo/communication/message/uartmessage.h"
 #include "icsneo/communication/message/mdiomessage.h"
 #include "icsneo/communication/message/extendeddatamessage.h"
 #include "icsneo/communication/message/livedatamessage.h"
@@ -179,6 +180,18 @@ bool Decoder::decode(std::shared_ptr<Message>& result, const std::shared_ptr<Pac
 			LINMessage& msg = *static_cast<LINMessage*>(result.get());
 			msg.network = packet->network;
 			msg.timestamp *= timestampResolution;
+			return true;
+		}
+		case Network::Type::UART: {
+			auto msg = UARTMessage::DecodeToMessage(packet->data);
+			if(!msg) {
+				report(APIEvent::Type::PacketDecodingError, APIEvent::Severity::Error);
+				return false; // A nullptr was returned, the packet was not long enough to decode
+			}
+
+			msg->network = packet->network;
+			msg->timestamp *= timestampResolution;
+			result = msg;
 			return true;
 		}
 		case Network::Type::SPI: {

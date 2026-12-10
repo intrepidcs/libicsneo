@@ -9,6 +9,7 @@
 #include "icsneo/communication/message/canerrormessage.h"
 #include "icsneo/communication/message/apperrormessage.h"
 #include "icsneo/communication/message/linmessage.h"
+#include "icsneo/communication/message/uartmessage.h"
 #include "icsneo/communication/message/ethernetmessage.h"
 #include "icsneo/communication/message/ethernetstatusmessage.h"
 #include "icsneo/communication/packet/canpacket.h"
@@ -508,6 +509,67 @@ icsneoc2_error_t icsneoc2_message_lin_calc_checksum(icsneoc2_message_t* message)
 		return icsneoc2_error_invalid_type;
 	}
 	LINMessage::calcChecksum(*lin_msg);
+	return icsneoc2_error_success;
+}
+
+icsneoc2_error_t icsneoc2_message_is_uart(icsneoc2_message_t* message, bool* is_uart) {
+	if(!message || !is_uart) {
+		return icsneoc2_error_invalid_parameters;
+	}
+	*is_uart = std::dynamic_pointer_cast<UARTMessage>(message->message) != nullptr;
+	return icsneoc2_error_success;
+}
+
+icsneoc2_error_t icsneoc2_message_uart_create(icsneoc2_message_t** message) {
+	if(!message) {
+		return icsneoc2_error_invalid_parameters;
+	}
+	try {
+		*message = new icsneoc2_message_t;
+		(*message)->message = std::make_shared<UARTMessage>();
+	} catch(const std::bad_alloc&) {
+		return icsneoc2_error_out_of_memory;
+	}
+	return icsneoc2_error_success;
+}
+
+icsneoc2_error_t icsneoc2_message_uart_props_get(const icsneoc2_message_t* message, bool* break_before) {
+	if(!message || !break_before) {
+		return icsneoc2_error_invalid_parameters;
+	}
+	auto uart_msg = std::dynamic_pointer_cast<UARTMessage>(message->message);
+	if(!uart_msg) {
+		return icsneoc2_error_invalid_type;
+	}
+	*break_before = uart_msg->breakBefore;
+	return icsneoc2_error_success;
+}
+
+icsneoc2_error_t icsneoc2_message_uart_props_set(icsneoc2_message_t* message, bool break_before) {
+	if(!message) {
+		return icsneoc2_error_invalid_parameters;
+	}
+	auto uart_msg = std::dynamic_pointer_cast<UARTMessage>(message->message);
+	if(!uart_msg) {
+		return icsneoc2_error_invalid_type;
+	}
+	uart_msg->breakBefore = break_before;
+	return icsneoc2_error_success;
+}
+
+icsneoc2_error_t icsneoc2_message_uart_err_flags_get(const icsneoc2_message_t* message, icsneoc2_uart_err_flags_t* err_flags) {
+	if(!message || !err_flags) {
+		return icsneoc2_error_invalid_parameters;
+	}
+	auto uart_msg = std::dynamic_pointer_cast<UARTMessage>(message->message);
+	if(!uart_msg) {
+		return icsneoc2_error_invalid_type;
+	}
+	*err_flags = 0;
+	if(uart_msg->parityError) *err_flags |= ICSNEOC2_UART_ERR_PARITY;
+	if(uart_msg->framingError) *err_flags |= ICSNEOC2_UART_ERR_FRAMING;
+	if(uart_msg->rxDropped) *err_flags |= ICSNEOC2_UART_ERR_RX_DROPPED;
+	if(uart_msg->txAborted) *err_flags |= ICSNEOC2_UART_ERR_TX_ABORTED;
 	return icsneoc2_error_success;
 }
 

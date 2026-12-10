@@ -77,6 +77,10 @@ void init_network(pybind11::module_& m) {
 		.value("UART_02", Network::NetID::UART_02)
 		.value("UART_03", Network::NetID::UART_03)
 		.value("UART_04", Network::NetID::UART_04)
+		.value("UART_05", Network::NetID::UART_05)
+		.value("UART_06", Network::NetID::UART_06)
+		.value("UART_07", Network::NetID::UART_07)
+		.value("UART_08", Network::NetID::UART_08)
 		.value("SWCAN_02", Network::NetID::SWCAN_02)
 		.value("ETHERNET_DAQ", Network::NetID::ETHERNET_DAQ)
 		.value("Data_To_Host", Network::NetID::Data_To_Host)
@@ -183,6 +187,7 @@ void init_network(pybind11::module_& m) {
 		.value("SPI", Network::Type::SPI)
 		.value("MDIO", Network::Type::MDIO)
 		.value("AutomotiveEthernet", Network::Type::AutomotiveEthernet)
+		.value("UART", Network::Type::UART)
 		.value("Any", Network::Type::Any)
 		.value("Other", Network::Type::Other)
 		.finalize();

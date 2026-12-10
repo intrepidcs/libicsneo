@@ -18,6 +18,7 @@ void init_canerrormessage(pybind11::module_&);
 void init_iso15765message(pybind11::module_&);
 void init_ethernetmessage(pybind11::module_&);
 void init_linmessage(pybind11::module_&);
+void init_uartmessage(pybind11::module_&);
 void init_tc10statusmessage(pybind11::module_&);
 void init_gptpstatusmessage(pybind11::module_&);
 void init_allmacaddressesmessage(pybind11::module_&);
@@ -67,6 +68,7 @@ PYBIND11_MODULE(icsneopy, m) {
 	init_iso15765message(m);
 	init_ethernetmessage(m);
 	init_linmessage(m);
+	init_uartmessage(m);
 	init_tc10statusmessage(m);
 	init_gptpstatusmessage(m);
 	init_allmacaddressesmessage(m);
