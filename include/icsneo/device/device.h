@@ -153,6 +153,8 @@ public:
 		SFPModule_ent11100 = 58,
 		RADArgos = 60,
 		SFPModule_ad1101 = 61,
+		Reserved_62 = 62,
+		ValueLIN = 63,
 	};
 
 	virtual ProductID getProductID() const = 0;

@@ -52,6 +52,9 @@ typedef enum _icsneoc2_devicetype_t {
 	icsneoc2_devicetype_fire3_t1s_lin = 0x0000002a,
 	icsneoc2_devicetype_fire3_t1s_sent = 0x0000002b,
 	icsneoc2_devicetype_rad_argos = 0x0000002c,
+	icsneoc2_devicetype_reserved_45 = 0x0000002d,
+	icsneoc2_devicetype_valuelin2 = 0x0000002e,
+	icsneoc2_devicetype_valuelin1 = 0x0000002f,
 	icsneoc2_devicetype_red = 0x00000040,
 	icsneoc2_devicetype_ecu = 0x00000080,
 	icsneoc2_devicetype_ievb = 0x00000100,
@@ -684,6 +687,8 @@ typedef enum _icsneoc2_chip_id_t {
 	icsneoc2_chip_id_sfpmodule_ent11100_mchip = 132,
 	icsneoc2_chip_id_radargos_mchip = 135,
 	icsneoc2_chip_id_sfpmodule_ad1101_mchip = 136,
+	icsneoc2_chip_id_reserved_137 = 137,
+	icsneoc2_chip_id_valuelin_mchip = 138,
 	icsneoc2_chip_id_maxsize, // Must be last entry, Don't use as a chip ID.
 
 	// Used for unknown or invalid chip ID

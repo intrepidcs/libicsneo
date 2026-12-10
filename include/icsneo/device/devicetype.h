@@ -63,6 +63,9 @@ public:
 		FIRE3_T1S_LIN = icsneoc2_devicetype_fire3_t1s_lin,
 		FIRE3_T1S_SENT = icsneoc2_devicetype_fire3_t1s_sent,
 		RADArgos = icsneoc2_devicetype_rad_argos,
+		Reserved_45 = icsneoc2_devicetype_reserved_45,
+		ValueLIN_2 = icsneoc2_devicetype_valuelin2,
+		ValueLIN_1 = icsneoc2_devicetype_valuelin1,
 		RED = icsneoc2_devicetype_red,
 		ECU = icsneoc2_devicetype_ecu,
 		IEVB = icsneoc2_devicetype_ievb,
@@ -153,6 +156,10 @@ public:
 				return "RAD-Moon 3";
 			case RADArgos:
 				return "RAD-Argos";
+			case ValueLIN_2:
+				return "ValueLIN 2";
+			case ValueLIN_1:
+				return "ValueLIN 1";
 			case RADComet2:
 				return "RAD-Comet 2";
 			case RED:
@@ -217,6 +224,7 @@ public:
 				return "RAD-Gigastar 2";
 			case RADwBMS:
 				return "RAD-wBMS";
+			case Reserved_45:
 			case DONT_REUSE0:
 			case DONT_REUSE1:
 			case DONT_REUSE2:
@@ -280,6 +288,8 @@ private:
 #define ICSNEO_DEVICETYPE_FIRE3_T1S_LIN ((devicetype_t)icsneoc2_devicetype_fire3_t1s_lin)
 #define ICSNEO_DEVICETYPE_FIRE3_T1S_SENT ((devicetype_t)icsneoc2_devicetype_fire3_t1s_sent)
 #define ICSNEO_DEVICETYPE_RADARGOS ((devicetype_t)icsneoc2_devicetype_rad_argos)
+#define ICSNEO_DEVICETYPE_VALUELIN_2 ((devicetype_t)icsneoc2_devicetype_valuelin2)
+#define ICSNEO_DEVICETYPE_VALUELIN_1 ((devicetype_t)icsneoc2_devicetype_valuelin1)
 #define ICSNEO_DEVICETYPE_RED ((devicetype_t)icsneoc2_devicetype_red)
 #define ICSNEO_DEVICETYPE_ECU ((devicetype_t)icsneoc2_devicetype_ecu)
 #define ICSNEO_DEVICETYPE_IEVB ((devicetype_t)icsneoc2_devicetype_ievb)

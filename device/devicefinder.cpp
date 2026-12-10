@@ -234,6 +234,14 @@ std::vector<std::shared_ptr<Device>> DeviceFinder::FindAll() {
 		makeIfSerialMatches<ValueCAN4Industrial>(dev, newFoundDevices);
 		#endif
 
+		#ifdef __VALUELIN_2_H_
+		makeIfSerialMatches<ValueLIN_2>(dev, newFoundDevices);
+		#endif
+
+		#ifdef __VALUELIN_1_H_
+		makeIfSerialMatches<ValueLIN_1>(dev, newFoundDevices);
+		#endif
+
 		#ifdef __VIVIDCAN_H_
 		makeIfSerialMatches<VividCAN>(dev, newFoundDevices);
 		#endif
@@ -391,6 +399,14 @@ const std::vector<DeviceType>& DeviceFinder::GetSupportedDevices() {
 
 		#ifdef __VALUECAN4INDUSTRIAL_H_
 		ValueCAN4Industrial::DEVICE_TYPE,
+		#endif
+
+		#ifdef __VALUELIN_2_H_
+		ValueLIN_2::DEVICE_TYPE,
+		#endif
+
+		#ifdef __VALUELIN_1_H_
+		ValueLIN_1::DEVICE_TYPE,
 		#endif
 
 		#ifdef __VIVIDCAN_H_

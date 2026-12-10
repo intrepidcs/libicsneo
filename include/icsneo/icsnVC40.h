@@ -286,6 +286,8 @@ typedef unsigned __int64 uint64_t;
 #define NEODEVICE_FIRE3_T1S_SENT (0x0000002B)
 #define NEODEVICE_RADARGOS (0x0000002C)
 #define NEODEVICE_RADPHOBOS2 (0x0000002D)
+#define NEODEVICE_VALUELIN2 (0x0000002E)
+#define NEODEVICE_VALUELIN1 (0x0000002F)
 
 #define NEODEVICE_RED_DEPRECATED (0x00000040)
 #define NEODEVICE_ECU_DEPRECATED (0x00000080)
@@ -4354,6 +4356,36 @@ typedef struct _SNeoVIConnectSettings
 } SNeoVIConnectSettings;
 #define SNeoVIConnectSettings_SIZE (632)
 
+typedef struct
+{
+	uint16_t perf_en;
+
+	LIN_SETTINGS lin1;
+	ISO9141_KEYWORD2000_SETTINGS iso9141_kwp_settings_1;
+	uint16_t iso_parity_1;
+	uint16_t iso_msg_termination_1;
+
+	LIN_SETTINGS lin2;
+	ISO9141_KEYWORD2000_SETTINGS iso9141_kwp_settings_2;
+	uint16_t iso_parity_2;
+	uint16_t iso_msg_termination_2;
+
+	uint64_t network_enables;
+
+	uint32_t pwr_man_timeout;
+	uint16_t pwr_man_enable;
+
+	uint16_t network_enabled_on_boot;
+
+	struct
+	{
+		uint32_t disableUsbCheckOnBoot : 1;
+		uint32_t enableLatencyTest : 1;
+		uint32_t reserved : 30;
+	} flags;
+} SValueLINSettings;
+#define SValueLINSettings_SIZE (278)
+
 #define GS_VERSION 5
 typedef struct _GLOBAL_SETTINGS
 {
@@ -4392,6 +4424,7 @@ typedef struct _GLOBAL_SETTINGS
 		SRADGigastar2Settings radgigastar2;
 		SRADMoonT1SSettings radmoont1s;
 		SNeoVIConnectSettings neovi_connect;
+		SValueLINSettings valuelin;
 		// Make sure SDeviceSettings matches this
 	};
 } GLOBAL_SETTINGS;
@@ -4447,6 +4480,7 @@ typedef enum _EDeviceSettingsType
 	DeviceRADMoonT1SSettingsType,
 	DeviceRADArgosSettingsType,
 	DeviceFire3T1sLinSettingsType,
+	DeviceValueLINSettingsType,
 	// add new settings type here
 	// Also add to map inside cicsneoVI::Init()
 	DeviceSettingsTypeMax,
@@ -4488,6 +4522,7 @@ typedef struct _SDeviceSettings
 		SRADGigastar2Settings radgigastar2;
 		SRADMoonT1SSettings radmoont1s;
 		SNeoVIConnectSettings neovi_connect;
+		SValueLINSettings valuelin;
 		// Make sure GLOBAL_SETTINGS matches this
 		// NOTE: When adding new structures here implement inside icsneoGetDeviceSettings and icsneoSetDeviceSettings also.	} Settings;
 	} Settings;
@@ -5373,6 +5408,7 @@ CHECK_STRUCT_SIZE(SRADGigastar2Settings);
 CHECK_STRUCT_SIZE(SRADMoonT1SSettings);
 CHECK_STRUCT_SIZE(SNeoVIConnectSettings);
 CHECK_STRUCT_SIZE(FlashAccessoryFirmwareParams);
+CHECK_STRUCT_SIZE(SValueLINSettings);
 #undef CHECK_STRUCT_SIZE
 #endif /* INTREPID_NO_CHECK_STRUCT_SIZE */
 

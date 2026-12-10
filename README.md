@@ -47,6 +47,7 @@ Instructions for installing each API can be found in its respective documentatio
 - RAD-wBMS
 - ValueCAN 3
 - ValueCAN 4
+- ValueLIN
 
 ## License
 

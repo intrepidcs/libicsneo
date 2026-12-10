@@ -1047,6 +1047,10 @@ int LegacyDLLExport icsneoGetDeviceSettingsType(void* hObject, EPlasmaIonVnetCha
 	case NEODEVICE_RADSTAR2:
 		*pDeviceSettingsType = DeviceRADStar2SettingsType;
 		break;
+	case NEODEVICE_VALUELIN2:
+	case NEODEVICE_VALUELIN1:
+		*pDeviceSettingsType = DeviceValueLINSettingsType;
+		break;
 	case NEODEVICE_VCAN44:
 	case NEODEVICE_VCAN42_EL:
 		*pDeviceSettingsType = DeviceVCAN4SettingsType;
@@ -1087,6 +1091,7 @@ int LegacyDLLExport icsneoGetDeviceSettingsType(void* hObject, EPlasmaIonVnetCha
 		break;
 	case NEODEVICE_RAD_BMS:
 		*pDeviceSettingsType = DeviceRADBMSSettingsType;
+		break;
 	default:
 		return 0;
 	}

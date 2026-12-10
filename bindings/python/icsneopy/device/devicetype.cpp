@@ -38,6 +38,8 @@ void init_devicetype(pybind11::module_& m) {
 		.value("RADwBMS", DeviceType::Enum::RADwBMS)
 		.value("RADMoon3", DeviceType::Enum::RADMoon3)
 		.value("RADArgos", DeviceType::Enum::RADArgos)
+		.value("ValueLIN_2", DeviceType::Enum::ValueLIN_2)
+		.value("ValueLIN_1", DeviceType::Enum::ValueLIN_1)
 		.value("RADComet2", DeviceType::Enum::RADComet2)
 		.value("FIRE3_FlexRay", DeviceType::Enum::FIRE3_FlexRay)
 		.value("FIRE3_T1S_LIN", DeviceType::Enum::FIRE3_T1S_LIN)

@@ -1351,7 +1351,7 @@ TEST(icsneoc2, test_enum_maxsize)
 	ASSERT_EQ(icsneoc2_tc10_wake_status_maxsize, 2);
 	ASSERT_EQ(icsneoc2_tc10_sleep_status_maxsize, 4);
 	ASSERT_EQ(icsneoc2_netid_maxsize, 571);
-	ASSERT_EQ(icsneoc2_chip_id_maxsize, 137);
+	ASSERT_EQ(icsneoc2_chip_id_maxsize, 139);
 	ASSERT_EQ(icsneoc2_can_error_code_maxsize, 8);
 }
 

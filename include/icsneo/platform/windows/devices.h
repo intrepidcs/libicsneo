@@ -39,6 +39,8 @@
 #include "icsneo/device/tree/valuecan4/valuecan4-2el.h"
 #include "icsneo/device/tree/valuecan4/valuecan4-4.h"
 #include "icsneo/device/tree/valuecan4/valuecan4industrial.h"
+#include "icsneo/device/tree/valuelin/valuelin-2.h"
+#include "icsneo/device/tree/valuelin/valuelin-1.h"
 #include "icsneo/device/tree/vividcan/vividcan.h"
 
 #endif
