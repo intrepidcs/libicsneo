@@ -157,9 +157,9 @@ public:
 			case RADArgos:
 				return "RAD-Argos";
 			case ValueLIN_2:
-				return "ValueLIN 2";
+				return "ValueLIN-2";
 			case ValueLIN_1:
-				return "ValueLIN 1";
+				return "ValueLIN-1";
 			case RADComet2:
 				return "RAD-Comet 2";
 			case RED:
