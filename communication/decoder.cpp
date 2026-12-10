@@ -508,7 +508,7 @@ bool Decoder::decode(std::shared_ptr<Message>& result, const std::shared_ptr<Pac
 					auto msg = std::make_shared<ReadSettingsMessage>();
 					msg->response = ReadSettingsMessage::Response(packet->data[0]);
 
-					if(msg->response == ReadSettingsMessage::Response::OK) {
+					if(msg->isOK()) {
 						// The global settings structure is the payload of the message in this case
 						msg->data.insert(msg->data.begin(), packet->data.begin() + 10, packet->data.end());
 						uint16_t resp_len = msg->data[8] | (msg->data[9] << 8);
