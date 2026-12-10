@@ -773,14 +773,14 @@ bool IDeviceSettings::canTerminationBeEnabledFor(Network net) const {
 					continue;
 
 				const auto cmNet = supportedNet.getCoreMini();
-				if(!cmNet.has_value() || uint64_t(*cmNet) >= 64) {
+				if(!cmNet.has_value() || uint8_t(*cmNet) >= 64) {
 					// Hitting this assert means that a supported network has an invalid CoreMini Network ID
 					assert(false);
 					continue;
 				}
 
 				// If this network is enabled, it excludes the queried network from being enabled
-				if((*currentQueuedTerminationEnables >> uint64_t(*cmNet)) & 0x1) {
+				if((*currentQueuedTerminationEnables >> uint8_t(*cmNet)) & 0x1) {
 					report(APIEvent::Type::AnotherInTerminationGroupEnabled, APIEvent::Severity::Error);
 					return false;
 				}
@@ -809,12 +809,12 @@ std::optional<bool> IDeviceSettings::isTerminationEnabledFor(Network net) const 
 	}
 
 	const auto cmNet = net.getCoreMini();
-	if(!cmNet.has_value() || uint64_t(*cmNet) >= 64 || !isTerminationSupportedFor(net)) {
+	if(!cmNet.has_value() || uint8_t(*cmNet) >= 64 || !isTerminationSupportedFor(net)) {
 		report(APIEvent::Type::TerminationNotSupportedNetwork, APIEvent::Severity::Error);
 		return std::nullopt;
 	}
 
-	return (*terminationEnables >> uint64_t(*cmNet)) & 0x1;
+	return (*terminationEnables >> uint8_t(*cmNet)) & 0x1;
 }
 
 bool IDeviceSettings::setTerminationFor(Network net, bool enabled) {

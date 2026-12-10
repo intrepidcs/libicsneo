@@ -856,10 +856,10 @@ public:
 	virtual ~IDeviceSettings() {}
 	bool ok() const { return !disabled && settingsLoaded; }
 
-	virtual bool refresh(); // Get from device
+	bool refresh(); // Get from device
 
 	// Send to device, if temporary device keeps settings in volatile RAM until power cycle, otherwise saved to EEPROM
-	virtual bool apply(bool temporary = false);
+	bool apply(bool temporary = false);
 	bool applyDefaults(bool temporary = false);
 
 	virtual int64_t getBaudrateFor(Network net) const;
@@ -971,7 +971,7 @@ public:
 	 * on this network, false is returned and an error will have
 	 * been reported in icsneo::getLastError().
 	 */
-	bool canTerminationBeEnabledFor(Network net) const;
+	virtual bool canTerminationBeEnabledFor(Network net) const;
 
 	/**
 	 * Check whether software switchable termination is currently
@@ -981,7 +981,7 @@ public:
 	 * applied to the device, the current device status will be
 	 * reflected here rather than the pending status.
 	 */
-	std::optional<bool> isTerminationEnabledFor(Network net) const;
+	virtual std::optional<bool> isTerminationEnabledFor(Network net) const;
 
 	/**
 	 * Enable or disable software switchable termination for a
@@ -994,7 +994,7 @@ public:
 	 * Returns true if the call was successful, otherwise an error
 	 * will have been reported in icsneo::getLastError().
 	 */
-	bool setTerminationFor(Network net, bool enabled);
+	virtual bool setTerminationFor(Network net, bool enabled);
 
 	/**
 	 * Check whether software switchable commander resistor is currently

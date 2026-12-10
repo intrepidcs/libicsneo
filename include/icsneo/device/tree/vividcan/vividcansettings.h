@@ -93,28 +93,79 @@ public:
 		};
 	}
 
-	bool refresh() override {
-		// Because VividCAN uses a nonstandard 16-bit termination_enables
-		// we need to keep the standard 64-bit values in memory and update
-		// the structure when applying
-		if(!IDeviceSettings::refresh())
-			return false;
-		auto cfg = getStructurePointer<vividcan_settings_t>();
-		if(cfg == nullptr)
-			return false;
-		activeTerminationEnables = queuedTerminationEnables = cfg->termination_enables;
-		return true;
+	/**
+	 * We need to override the canTerminationBeEnabledFor, isTerminationEnabledFor, and setTerminationFor
+	 * functions for VividCAN because the termination_enables member is 16 bits instead of the standard 64 bits.
+	 */
+
+	bool canTerminationBeEnabledFor(Network net) const override {
+		// Since there is (currently) only one network available for terminations on VividCAN,
+		// there is no need to check if other networks have been enabled within the group.
+		return isTerminationSupportedFor(net);
 	}
 
-	bool apply(bool permanent = true) override {
-		auto cfg = getMutableStructurePointer<vividcan_settings_t>();
-		if(cfg)
-			cfg->termination_enables = uint16_t(queuedTerminationEnables & 0xFFFF);
+	std::optional<bool> isTerminationEnabledFor(Network net) const override {
+		if(!settingsLoaded) {
+			report(APIEvent::Type::SettingsReadError, APIEvent::Severity::Error);
+			return std::nullopt;
+		}
 
-		const bool success = IDeviceSettings::apply(permanent);
-		if(success)
-			activeTerminationEnables = cfg->termination_enables;
-		return success;
+		if(disabled) {
+			report(APIEvent::Type::SettingsNotAvailable, APIEvent::Severity::Error);
+			return std::nullopt;
+		}
+
+		auto cfg = getStructurePointer<vividcan_settings_t>();
+		ICSNEO_UNALIGNED(const uint16_t*) terminationEnables = &cfg->termination_enables;
+
+		const auto cmNet = net.getCoreMini();
+		if(!cmNet.has_value() || uint8_t(*cmNet) >= 16 || !isTerminationSupportedFor(net)) {
+			report(APIEvent::Type::TerminationNotSupportedNetwork, APIEvent::Severity::Error);
+			return std::nullopt;
+		}
+
+		return (*terminationEnables >> uint8_t(*cmNet)) & 0x1;
+	}
+
+	bool setTerminationFor(Network net, bool enabled) override {
+		if(!settingsLoaded) {
+			report(APIEvent::Type::SettingsReadError, APIEvent::Severity::Error);
+			return false;
+		}
+
+		if(disabled) {
+			report(APIEvent::Type::SettingsNotAvailable, APIEvent::Severity::Error);
+			return false;
+		}
+
+		if(readonly) {
+			report(APIEvent::Type::SettingsReadOnly, APIEvent::Severity::Error);
+			return false;
+		}
+
+		auto cfg = getMutableStructurePointer<vividcan_settings_t>();
+		ICSNEO_UNALIGNED(uint16_t*) terminationEnables = &cfg->termination_enables;
+		if(terminationEnables == nullptr) {
+			report(APIEvent::Type::SettingsNotAvailable, APIEvent::Severity::Error);
+			return false;
+		}
+
+		// This function reports its own error statuses
+		if(!canTerminationBeEnabledFor(net))
+			return false;
+
+		const auto cmNet = net.getCoreMini();
+		if(!cmNet.has_value() || uint8_t(*cmNet) >= 16) {
+			report(APIEvent::Type::TerminationNotSupportedNetwork, APIEvent::Severity::Error);
+			return false;
+		}
+
+		const uint16_t mask = 1ull << uint8_t(*cmNet);
+		if(enabled)
+			*terminationEnables |= mask;
+		else
+			*terminationEnables &= ~mask;
+		return true;
 	}
 
 	std::optional<bool> isPerfTestEnabled() const override {
@@ -133,25 +184,6 @@ public:
 		cfg->perf_en = !!enable;
 		return true;
 	}
-
-protected:
-	ICSNEO_UNALIGNED(const uint64_t*) getTerminationEnables() const override {
-		// Check the structure pointer even though we're not using it so
-		// all of the other checks that go along with it are performed
-		if(getStructurePointer<vividcan_settings_t>() == nullptr)
-			return nullptr;
-		return &activeTerminationEnables;
-	}
-
-	ICSNEO_UNALIGNED(uint64_t*) getMutableTerminationEnables() override {
-		if(getMutableStructurePointer<vividcan_settings_t>() == nullptr)
-			return nullptr;
-		return &queuedTerminationEnables;
-	}
-
-private:
-	uint64_t queuedTerminationEnables = 0;
-	uint64_t activeTerminationEnables = 0;
 };
 
 }
