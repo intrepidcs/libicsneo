@@ -67,23 +67,26 @@ protected:
 	 0x00, 0x00,
 	 0x80, 0x41};
 
-	// Wakeup LIN 1: commander (0x80) | wakeup (0x10) | len 3 => 0x93, description 0x1234
+	// Wakeup LIN 1: commander (0x80) | wakeup (0x10) | len 5 => 0x95, description 0x1234,
+	// default 300 us pulse: 0x012c us low byte first, then padding
 	std::vector<uint8_t> testControllerWakeup =
 	{0xaa, 0x0c,
-	 0x0d, 0x00,
+	 0x0f, 0x00,
 	 0x10, 0x00,
-	 0x00, 0x94,
+	 0x00, 0x95,
 	 0x12, 0x34,
-	 0x80, 0x06};
+	 0x80, 0x2c,
+	 0x01, 0x41};
 
-	// Wakeup LIN 1 with a 5000 us pulse: len 4 => 0x94, data byte 0 is 100 steps of 50 us
+	// Wakeup LIN 1 with a 5000 us pulse: 0x1388 us low byte first, then padding
 	std::vector<uint8_t> testControllerWakeupWidth =
 	{0xaa, 0x0c,
-	 0x0d, 0x00,
+	 0x0f, 0x00,
 	 0x10, 0x00,
-	 0x00, 0x94,
+	 0x00, 0x95,
 	 0x12, 0x34,
-	 0x80, 0x64};
+	 0x80, 0x88,
+	 0x13, 0x41};
 
 	std::vector<uint8_t> recvBytes = 
 	{0xaa, 0x0c, 0x22, 0x00,
@@ -218,8 +221,8 @@ TEST_F(LINEncoderDecoderTest, TransmitMessageWakeupSetsCommander) {
 	EXPECT_EQ(lin->CoreMiniBitsLIN.TXCommander, 1);
 	EXPECT_EQ(lin->CoreMiniBitsLIN.WakeupRequest, 1);
 	EXPECT_EQ(lin->CoreMiniBitsLIN.BreakOnly, 0);
-	EXPECT_EQ(lin->CoreMiniBitsLIN.len, 1);
-	EXPECT_EQ(lin->data[0], 6); // default 300 us
+	EXPECT_EQ(lin->CoreMiniBitsLIN.len, 2);
+	EXPECT_EQ(lin->data[0] | (lin->data[1] << 8), 300); // default 300 us
 	EXPECT_EQ(lin->stats, 0x1234);
 }
 
@@ -238,30 +241,29 @@ TEST_F(LINEncoderDecoderTest, TransmitMessageWakeupWidth) {
 	auto message = std::make_shared<icsneo::LINMessage>(static_cast<uint8_t>(0x00u));
 	message->network = icsneo::Network::NetID::LIN_01;
 	message->linMsgType = icsneo::LINMessage::Type::LIN_WAKEUP_REQUEST;
-	message->wakeupPulseWidthUs = 250;
+	message->wakeupPulseWidthUs = 264;
 	auto bytes = TransmitMessage::EncodeFromMessage(message, 1, report);
 	ASSERT_GE(bytes.size(), sizeof(TransmitMessage));
 	auto* tx = reinterpret_cast<TransmitMessage*>(bytes.data());
 	auto* lin = reinterpret_cast<HardwareLINPacket*>(tx->commonHeader);
 	EXPECT_EQ(lin->CoreMiniBitsLIN.WakeupRequest, 1);
-	EXPECT_EQ(lin->CoreMiniBitsLIN.len, 1);
-	EXPECT_EQ(lin->data[0], 5);
-	EXPECT_EQ(lin->data[1], 0);
+	EXPECT_EQ(lin->CoreMiniBitsLIN.len, 2);
+	EXPECT_EQ(lin->data[0], 0x08); // 264 = 0x0108, low byte first
+	EXPECT_EQ(lin->data[1], 0x01);
+	EXPECT_EQ(lin->data[2], 0);
 }
 
-TEST_F(LINEncoderDecoderTest, WakeupWidthRounds) {
+TEST_F(LINEncoderDecoderTest, WakeupWidthIsSentInUs) {
 	auto message = std::make_shared<icsneo::LINMessage>(static_cast<uint8_t>(0x00u));
 	message->network = icsneo::Network::NetID::LIN_01;
 	message->linMsgType = icsneo::LINMessage::Type::LIN_WAKEUP_REQUEST;
-	const std::pair<uint16_t, uint8_t> widths[] = {
-		{250, 5}, {274, 5}, {275, 6}, {326, 7}, {4975, 100}, {5000, 100}};
-	for(const auto& [widthUs, steps] : widths) {
+	for(uint16_t widthUs : {uint16_t(250), uint16_t(251), uint16_t(465), uint16_t(1001), uint16_t(4999), uint16_t(5000)}) {
 		message->wakeupPulseWidthUs = widthUs;
 		auto bytes = TransmitMessage::EncodeFromMessage(message, 1, report);
 		ASSERT_GE(bytes.size(), sizeof(TransmitMessage));
 		auto* tx = reinterpret_cast<TransmitMessage*>(bytes.data());
 		auto* lin = reinterpret_cast<HardwareLINPacket*>(tx->commonHeader);
-		EXPECT_EQ(lin->data[0], steps) << widthUs << " us";
+		EXPECT_EQ(lin->data[0] | (lin->data[1] << 8), widthUs) << widthUs << " us";
 	}
 }
 

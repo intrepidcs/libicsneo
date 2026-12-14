@@ -170,15 +170,15 @@ static std::vector<uint8_t> EncodeFromMessageLIN(std::shared_ptr<Frame> frame, c
 	}
 
 	if(linmsg->linMsgType == LINMessage::Type::LIN_WAKEUP_REQUEST) {
-		const int steps = LINMessage::wakeupPulseWidthSteps(*linmsg);
-		if(!steps) {
+		if(!LINMessage::wakeupPulseWidthValid(*linmsg)) {
 			report(APIEvent::Type::ParameterOutOfRange, APIEvent::Severity::Error);
 			return {};
 		}
-		// data[0] is the pulse width in 50 us steps
-		// data[1] to data[7]: future bits reserved for more LIN wake features
-		linpacket->CoreMiniBitsLIN.len = 1;
-		linpacket->data[0] = static_cast<uint8_t>(steps);
+		// data[0] and data[1] are the pulse width in us, low byte first
+		// data[2] to data[7]: reserved for future LIN wake features
+		linpacket->CoreMiniBitsLIN.len = 2;
+		linpacket->data[0] = static_cast<uint8_t>(linmsg->wakeupPulseWidthUs);
+		linpacket->data[1] = static_cast<uint8_t>(linmsg->wakeupPulseWidthUs >> 8);
 	}
 
 	// Description/stats and network

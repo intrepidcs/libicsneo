@@ -53,8 +53,8 @@ public:
 
 	static void calcChecksum(LINMessage& message);
 	uint8_t calcProtectedID(uint8_t& id);
-	// wakeupPulseWidthUs in 50 us steps, 0 if it is outside 250 to 5000 us
-	static int wakeupPulseWidthSteps(const LINMessage& message);
+	// false if wakeupPulseWidthUs is outside 250 to 5000 us
+	static bool wakeupPulseWidthValid(const LINMessage& message);
 
 	LINMessage() {};
 	LINMessage(uint8_t id) : ID(id & 0x3Fu), protectedID(calcProtectedID(ID)) {};

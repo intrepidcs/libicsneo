@@ -120,12 +120,12 @@ bool HardwareLINPacket::EncodeFromMessage(LINMessage& message, std::vector<uint8
 		}
 		case LINMessage::Type::LIN_WAKEUP_REQUEST:
 		{
-			if(!LINMessage::wakeupPulseWidthSteps(message)) {
+			if(!LINMessage::wakeupPulseWidthValid(message)) {
 				report(APIEvent::Type::ParameterOutOfRange, APIEvent::Severity::Error);
 				return false;
 			}
-			// wakeup pulse only, one data byte for the pulse width
-			size = 0x04u | 0x80u | 0x10u;
+			// wakeup pulse only, two data bytes for the pulse width
+			size = 0x05u | 0x80u | 0x10u;
 			break;
 		}
 		case LINMessage::Type::NOT_SET:
@@ -157,9 +157,10 @@ bool HardwareLINPacket::EncodeFromMessage(LINMessage& message, std::vector<uint8
 		}
 		case(LINMessage::Type::LIN_WAKEUP_REQUEST):
 		{
-			// data byte 0 is the pulse width in 50 us steps
-			// data bytes 1 to 7: future bits reserved for more LIN wake features
-			bytestream.push_back(static_cast<uint8_t>(LINMessage::wakeupPulseWidthSteps(message)));
+			// data bytes 0 and 1 are the pulse width in us, low byte first
+			// data bytes 2 to 7: future bits reserved for more LIN wake features
+			bytestream.push_back(static_cast<uint8_t>(message.wakeupPulseWidthUs));
+			bytestream.push_back(static_cast<uint8_t>(message.wakeupPulseWidthUs >> 8));
 			break;
 		}
 		default:
