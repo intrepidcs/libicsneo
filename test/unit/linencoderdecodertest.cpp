@@ -366,6 +366,18 @@ TEST_F(LINEncoderDecoderTest, WakeupPulseDecodeTest) {
 	ASSERT_NE(msg, nullptr);
 	EXPECT_EQ(msg->linMsgType, LINMessage::Type::LIN_WAKEUP_REQUEST);
 	EXPECT_TRUE(msg->statusFlags.WakeupRequest);
+	EXPECT_EQ(msg->wakeupPulseWidthUs, 0); // firmware without the width
+}
+
+TEST_F(LINEncoderDecoderTest, WakeupPulseWidthDecodeTest) {
+	HardwareLINPacket pkt{};
+	pkt.CoreMiniBitsLIN.WakeupRequest = 1;
+	pkt.data[0] = 0xa2; // 418 us, low byte first
+	pkt.data[1] = 0x01;
+	auto msg = decodeLinPacket(pkt);
+	ASSERT_NE(msg, nullptr);
+	EXPECT_EQ(msg->linMsgType, LINMessage::Type::LIN_WAKEUP_REQUEST);
+	EXPECT_EQ(msg->wakeupPulseWidthUs, 418);
 }
 
 TEST_F(LINEncoderDecoderTest, WakeupFlagOnUartBreakStaysError) {

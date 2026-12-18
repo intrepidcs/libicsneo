@@ -66,6 +66,7 @@ public:
 	bool isEnhancedChecksum = false;
 	// LIN_WAKEUP_REQUEST only, the same as the Vehicle Spy LIN Send Wake Width property: 250 to 5000 us,
 	// rounded to the nearest 50 us. Outside that range the transmit fails.
+	// Received: the measured width, 0 if the firmware does not report it.
 	uint16_t wakeupPulseWidthUs = 300;
 	LINErrorFlags errFlags;
 	LINStatusFlags statusFlags;

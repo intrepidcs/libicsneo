@@ -466,7 +466,9 @@ icsneoc2_error_t icsneoc2_message_lin_props_set(icsneoc2_message_t* message,
  * Get the wakeup pulse width of a LIN message.
  *
  * @param[in] message The message to query (must be a LIN message).
- * @param[out] width_us Pointer to receive the pulse width in microseconds. The default is 300 us.
+ * @param[out] width_us Pointer to receive the pulse width in microseconds. For a message to transmit: the width
+ *                      to send, 300 us by default. For a received wake: the measured width, 0 if the firmware
+ *                      does not report it.
  *
  * @return icsneoc2_error_t icsneoc2_error_success if successful, icsneoc2_error_invalid_type if not a LIN message.
  */

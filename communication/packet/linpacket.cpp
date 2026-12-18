@@ -83,8 +83,11 @@ std::shared_ptr<Message> HardwareLINPacket::DecodeToMessage(const std::vector<ui
 		!msg->statusFlags.BreakOnly &&
 		!msg->errFlags.ErrRxBreakOnly &&
 		!msg->errFlags.ErrRxBreakSyncOnly;
-	if(wakeupPulse)
+	if(wakeupPulse) {
 		msg->linMsgType = LINMessage::Type::LIN_WAKEUP_REQUEST;
+		// measured width in us, low byte first; 0 if the firmware does not report it
+		msg->wakeupPulseWidthUs = static_cast<uint16_t>(packet->data[0] | (packet->data[1] << 8));
+	}
 	else if(msg->statusFlags.TxCommander || msg->statusFlags.TxResponder)
 		msg->linMsgType = LINMessage::Type::LIN_COMMANDER_MSG;
 	else if(msg->statusFlags.BreakOnly)
